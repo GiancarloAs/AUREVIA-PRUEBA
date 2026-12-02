@@ -2,217 +2,28 @@
    AUREVIA — Lógica principal del sitio
    ========================================================= */
 
-/* ---------- 1. Idioma (ES/EN) ---------- */
-const UI_STRINGS = {
-  es: {
-    nav_inicio: "Inicio", nav_destinos: "Destinos", nav_experiencias: "Experiencias",
-    nav_aliados: "Aliados", nav_nosotros: "Sobre Nosotros", nav_contacto: "Contacto",
-    cta_reservar: "Reservar viaje",
-    hero_title: "Viajes de autor por el corazón de los Andes",
-    hero_lede: "AUREVIA diseña itinerarios privados, guías especializados y logística impecable para quienes viajan pocas veces al año, pero quieren que cada una sea inolvidable.",
-    hero_cta_1: "Explorar destinos", hero_cta_2: "Ver experiencias",
-    ver_todos: "Ver todos", ver_detalle: "Ver detalle", reservar_esto: "Consultar disponibilidad",
-    todas: "Todas", trenes: "Trenes",
+/* ---------- 1. Idioma (ES/EN/FR) ----------
+   Los textos viven en js/i18n.js. El idioma lo define la página: la raíz es ES,
+   /en/ es EN y /fr/ es FR (cada una con su URL propia para buscadores). */
+function getLang(){
+  const l = (document.documentElement.lang || "es").slice(0, 2);
+  return AUREVIA_LANGS.includes(l) ? l : "es";
+}
+/* Ruta hasta la raíz del sitio ("" en las páginas ES, "../" en /en/ y /fr/) para img/, css/, js/ */
+const ROOT = document.documentElement.dataset.root || "";
+const asset = file => ROOT + "img/" + file;
 
-    destinos_home_title: "Lugares que definen un viaje por el Perú andino",
-    experiencias_home_title: "Momentos diseñados, no solo visitados",
-    aliados_kicker: "Aliados estratégicos",
-    estancias_kicker: "Hoteles aliados", estancias_title: "Estancias",
-    estancias_lede: "Hoteles evaluados uno a uno por AUREVIA, en tres categorías para cada tipo de viaje.",
-    trenes_kicker: "Trenes aliados", trenes_title: "Trenes a Machu Picchu",
-    trenes_lede: "Del vagón panorámico al tren de lujo: el trayecto también es parte del viaje.",
-    tren_salida: "Salida", tren_duracion: "Duración", tren_incluye: "Incluye",
-    trenes_nota: "Ordenados de menor a mayor exclusividad. Salvo en The Private, la entrada a Machu Picchu se compra aparte: AUREVIA la gestiona por ti junto con el tren.",
-    aliados_home_title: "Hoteles y trenes seleccionados por su estándar de servicio",
-    aliados_page_title: "Los aliados con los que viajas",
-    aliados_page_lede: "Cada hotel y cada tren de este listado pasó por una evaluación directa de AUREVIA antes de sumarse como aliado — no son acuerdos comerciales genéricos.",
-
-    about_kicker: "Sobre AUREVIA",
-    about_title: "Concierge de viaje, no una agencia más",
-    about_text: "Cada itinerario se construye desde cero junto al viajero: sin paquetes cerrados, con un solo punto de contacto del inicio al regreso.",
-    about_cta: "Conocer AUREVIA",
-
-    contact_lede: "Cuéntanos qué destino o experiencia te interesa y un especialista de AUREVIA te contactará con una propuesta a medida.",
-    whatsapp_cta: "¿Prefieres no llenar el formulario? Escríbenos directo por WhatsApp.",
-    whatsapp_btn: "Chatear por WhatsApp",
-
-    label_nombre: "Nombre", label_apellido: "Apellido", label_pais: "Nacionalidad",
-    label_pasaporte: "N° de pasaporte (opcional)", label_telefono: "Teléfono / WhatsApp",
-    label_correo: "Correo electrónico", label_tipo_viaje: "Me interesa",
-    opt_destino: "Un destino", opt_experiencia: "Una experiencia",
-    label_item_select: "Selecciona", label_num_personas: "Número de personas",
-    label_categoria_hotel: "Categoría de hotel",
-    opt_hotel_4: "Categoría 4 Estrellas", opt_hotel_5: "Categoría 5 Estrellas", opt_hotel_luxury: "Luxury",
-    label_hotel_preferido: "Hotel preferido", opt_sin_preferencia: "Sin preferencia",
-    label_guia: "Idioma del guía", opt_guia_es: "Español", opt_guia_en: "Inglés", opt_guia_fr: "Francés", opt_guia_pt: "Portugués",
-    label_num_invitados: "Número de invitados", label_fecha: "Fecha tentativa",
-    label_mensaje: "Cuéntanos algo más sobre tu viaje (opcional)",
-
-    form_titulo: "Empecemos a planear tu viaje", form_enviar: "Enviar solicitud",
-    form_note: "Al enviar este formulario, tus datos se almacenan de forma segura para que un especialista de AUREVIA pueda contactarte.",
-    form_required_note: "Los campos marcados con * son obligatorios.",
-    form_error: "No pudimos enviar tu solicitud. Inténtalo de nuevo o escríbenos por WhatsApp al +51 978 276 600.", form_enviando: "Enviando…",
-    form_exito: "Gracias — tu solicitud fue registrada. Un especialista de AUREVIA te escribirá en menos de 24 horas.",
-
-    footer_tagline: "Viajes de autor por Cusco, el Valle Sagrado y Machu Picchu, diseñados con estándar de concierge privado.",
-    footer_explorar: "Explorar", footer_compania: "Compañía", footer_seguenos: "Síguenos",
-    footer_historia: "Nuestra historia", footer_location: "Cusco, Perú",
-
-    destinos_hero_title: "Siete lugares, un mismo estándar de servicio",
-    destinos_hero_lede: "Desde Cusco Ciudad hasta el Camino Inka: cada destino se recorre con guía privado, transporte dedicado y tiempos pensados para viajar sin prisa.",
-    destinos_cta_kicker: "¿No encuentras lo que buscas?",
-    destinos_cta_title: "También diseñamos rutas a medida fuera de este listado",
-    destinos_cta_text: "Comparte tus fechas e intereses y armamos un itinerario exclusivo, incluso combinando varios destinos en un mismo viaje.",
-
-    experiencias_hero_title: "Momentos que no están en ningún itinerario estándar",
-    experiencias_hero_lede: "De una boda al pie de los Andes a un desayuno privado frente al Huaynapicchu: cada experiencia se produce a medida del grupo.",
-    experiencias_cta_kicker: "A tu medida",
-    experiencias_cta_title: "¿Tienes una celebración en mente que no está aquí?",
-    experiencias_cta_text: "Aniversarios, retiros de empresa o celebraciones familiares: diseñamos la experiencia desde cero junto a ti.",
-    cel_aniversarios: "Aniversarios", cel_retiros: "Retiros de empresa", cel_familiares: "Celebraciones familiares",
-    aria_celebraciones: "Celebraciones a medida", aria_anterior: "Anterior", aria_siguiente: "Siguiente",
-
-    about_hero_title: "Un concierge de viaje construido desde Cusco",
-    about_hero_lede: "AUREVIA nace de la certeza de que los Andes merecen contarse con detalle, sin apuro y con un único punto de contacto de principio a fin.",
-    about_history_kicker: "Nuestra historia",
-    about_history_title: "De guías de montaña a diseñadores de viajes",
-    about_history_p1: "AUREVIA empezó como un grupo pequeño de guías cusqueños que notó una brecha: viajeros exigentes que llegaban a Cusco con un itinerario genérico, comprado a distancia, que no reflejaba ni el ritmo ni los intereses reales del grupo.",
-    about_history_p2: "Hoy diseñamos cada viaje desde cero — destino, experiencia, hospedaje y transporte — y lo acompañamos con un solo interlocutor durante todo el proceso, antes, durante y después del viaje.",
-    stat_destinos: "Destinos curados", stat_experiencias: "Experiencias exclusivas", stat_respuesta: "Tiempo de respuesta",
-    values_kicker: "Nuestros valores", values_title: "Lo que guía cada itinerario que diseñamos",
-    value1_title: "Confianza", value1_text: "Guías certificados, transporte verificado y comunicación transparente sobre costos, tiempos y condiciones de cada destino.",
-    value2_title: "Sofisticación", value2_text: "Detalles pensados para viajeros que valoran el buen servicio sin necesitar que se lo expliquen.",
-    value3_title: "Exclusividad", value3_text: "Itinerarios privados, sin combinarse con grupos ajenos, y acceso preferente en los puntos de mayor demanda.",
-    value4_title: "Raíz andina", value4_text: "Alianzas directas con comunidades y productores locales en cada destino y experiencia que ofrecemos.",
-    closing_kicker: "Hablemos de tu viaje", closing_title: "Cuéntanos qué estás imaginando",
-    closing_text: "Un especialista de AUREVIA te responderá en menos de 24 horas con una propuesta inicial.",
-
-    modal_tips_heading: "Consejos para tu viaje",
-    modal_highlights_heading: "Destacados", modal_req_label: "Requisito", modal_route_heading: "El recorrido", modal_includes_label: "Incluye", altitud_label: "Altitud",
-    modal_route_note: "Este recorrido es un punto de partida: fechas, ritmo y alojamientos se ajustan a cada viajero.",
-    modal_moments_heading: "Momentos del viaje", modal_moments_experience_heading: "Momentos de la experiencia",
-    modal_moments_note: "Sin horarios rígidos: el ritmo lo deciden ustedes.",
-    aria_foto_anterior: "Foto anterior", aria_foto_siguiente: "Foto siguiente",
-    aria_abrir_menu: "Abrir menú", aria_cerrar_menu: "Cerrar menú", aria_cerrar: "Cerrar"
-  },
-  en: {
-    nav_inicio: "Home", nav_destinos: "Destinations", nav_experiencias: "Experiences",
-    nav_aliados: "Partners", nav_nosotros: "About Us", nav_contacto: "Contact",
-    cta_reservar: "Book a trip",
-    hero_title: "Bespoke journeys through the heart of the Andes",
-    hero_lede: "AUREVIA designs private itineraries, specialist guides and flawless logistics for travelers who journey only a few times a year — and want every one to be unforgettable.",
-    hero_cta_1: "Explore destinations", hero_cta_2: "View experiences",
-    ver_todos: "View all", ver_detalle: "View detail", reservar_esto: "Check availability",
-    todas: "All", trenes: "Trains",
-
-    destinos_home_title: "Places that define a journey through the Peruvian Andes",
-    experiencias_home_title: "Moments designed, not just visited",
-    aliados_kicker: "Strategic partners",
-    estancias_kicker: "Partner hotels", estancias_title: "Stays",
-    estancias_lede: "Hotels vetted one by one by AUREVIA, in three categories for every kind of trip.",
-    trenes_kicker: "Partner trains", trenes_title: "Trains to Machu Picchu",
-    trenes_lede: "From panoramic carriages to luxury trains: the journey is part of the trip.",
-    tren_salida: "Departs", tren_duracion: "Duration", tren_incluye: "Includes",
-    trenes_nota: "Listed from least to most exclusive. Except on The Private, Machu Picchu entry is bought separately: AUREVIA arranges it for you along with the train.",
-    aliados_home_title: "Hotels and trains selected for their standard of service",
-    aliados_page_title: "The partners you travel with",
-    aliados_page_lede: "Every hotel and train on this list went through a direct AUREVIA evaluation before joining as a partner — these aren't generic commercial deals.",
-
-    about_kicker: "About AUREVIA",
-    about_title: "A travel concierge, not just another agency",
-    about_text: "Every itinerary is built from scratch with the traveler: no closed packages, with a single point of contact from start to return.",
-    about_cta: "Discover AUREVIA",
-
-    contact_lede: "Tell us which destination or experience interests you and an AUREVIA specialist will reach out with a tailored proposal.",
-    whatsapp_cta: "Would rather skip the form? Message us directly on WhatsApp.",
-    whatsapp_btn: "Chat on WhatsApp",
-
-    label_nombre: "First name", label_apellido: "Last name", label_pais: "Nationality",
-    label_pasaporte: "Passport number (optional)", label_telefono: "Phone / WhatsApp",
-    label_correo: "Email address", label_tipo_viaje: "I'm interested in",
-    opt_destino: "A destination", opt_experiencia: "An experience",
-    label_item_select: "Select", label_num_personas: "Number of travelers",
-    label_categoria_hotel: "Hotel category",
-    opt_hotel_4: "4-Star Category", opt_hotel_5: "5-Star Category", opt_hotel_luxury: "Luxury",
-    label_hotel_preferido: "Preferred hotel", opt_sin_preferencia: "No preference",
-    label_guia: "Guide language", opt_guia_es: "Spanish", opt_guia_en: "English", opt_guia_fr: "French", opt_guia_pt: "Portuguese",
-    label_num_invitados: "Number of guests", label_fecha: "Tentative date",
-    label_mensaje: "Tell us more about your trip (optional)",
-
-    form_titulo: "Let's start planning your trip", form_enviar: "Send request",
-    form_note: "By submitting this form, your details are stored securely so an AUREVIA specialist can reach out to you.",
-    form_required_note: "Fields marked with * are required.",
-    form_error: "We couldn't send your request. Please try again or message us on WhatsApp at +51 978 276 600.", form_enviando: "Sending…",
-    form_exito: "Thank you — your request was received. An AUREVIA specialist will reach out within 24 hours.",
-
-    footer_tagline: "Bespoke journeys through Cusco, the Sacred Valley and Machu Picchu, designed to a private-concierge standard.",
-    footer_explorar: "Explore", footer_compania: "Company", footer_seguenos: "Follow us",
-    footer_historia: "Our story", footer_location: "Cusco, Peru",
-
-    destinos_hero_title: "Seven places, one standard of service",
-    destinos_hero_lede: "From Cusco City to the Inca Trail: every destination is toured with a private guide, dedicated transport and a pace built for unhurried travel.",
-    destinos_cta_kicker: "Can't find what you're looking for?",
-    destinos_cta_title: "We also design custom routes beyond this list",
-    destinos_cta_text: "Share your dates and interests and we'll build an exclusive itinerary, even combining several destinations into one trip.",
-
-    experiencias_hero_title: "Moments no standard itinerary includes",
-    experiencias_hero_lede: "From a wedding at the foot of the Andes to a private breakfast facing Huaynapicchu: every experience is produced around the group.",
-    experiencias_cta_kicker: "Tailored to you",
-    experiencias_cta_title: "Have a celebration in mind that isn't listed here?",
-    experiencias_cta_text: "Anniversaries, company retreats or family celebrations: we design the experience from scratch together with you.",
-    cel_aniversarios: "Anniversaries", cel_retiros: "Company retreats", cel_familiares: "Family celebrations",
-    aria_celebraciones: "Tailored celebrations", aria_anterior: "Previous", aria_siguiente: "Next",
-
-    about_hero_title: "A travel concierge built from Cusco",
-    about_hero_lede: "AUREVIA was born from the conviction that the Andes deserve to be told in detail, unhurried, through a single point of contact from start to finish.",
-    about_history_kicker: "Our story",
-    about_history_title: "From mountain guides to trip designers",
-    about_history_p1: "AUREVIA started as a small group of Cusco-based guides who noticed a gap: demanding travelers arriving in Cusco with a generic itinerary, bought from afar, that reflected neither the pace nor the real interests of the group.",
-    about_history_p2: "Today we design every trip from scratch — destination, experience, lodging and transport — and support it through a single point of contact throughout the entire process, before, during and after the trip.",
-    stat_destinos: "Curated destinations", stat_experiencias: "Exclusive experiences", stat_respuesta: "Response time",
-    values_kicker: "Our values", values_title: "What guides every itinerary we design",
-    value1_title: "Trust", value1_text: "Certified guides, verified transport and transparent communication about costs, timing and conditions for every destination.",
-    value2_title: "Sophistication", value2_text: "Details designed for travelers who appreciate good service without needing it explained.",
-    value3_title: "Exclusivity", value3_text: "Private itineraries, never combined with outside groups, with preferred access at the highest-demand sites.",
-    value4_title: "Andean roots", value4_text: "Direct partnerships with local communities and producers across every destination and experience we offer.",
-    closing_kicker: "Let's talk about your trip", closing_title: "Tell us what you're imagining",
-    closing_text: "An AUREVIA specialist will respond within 24 hours with an initial proposal.",
-
-    modal_tips_heading: "Travel tips",
-    modal_highlights_heading: "Highlights", modal_req_label: "Requirement", modal_route_heading: "The route", modal_includes_label: "Includes", altitud_label: "Altitude",
-    modal_route_note: "This route is a starting point: dates, pace and accommodation are adjusted to each traveler.",
-    modal_moments_heading: "Moments of the journey", modal_moments_experience_heading: "Moments of the experience",
-    modal_moments_note: "No rigid schedule: you set the pace.",
-    aria_foto_anterior: "Previous photo", aria_foto_siguiente: "Next photo",
-    aria_abrir_menu: "Open menu", aria_cerrar_menu: "Close menu", aria_cerrar: "Close"
-  }
-};
-
-const CATEGORY_LABELS = {
-  ciudad: { es: "Ciudad", en: "City" },
-  naturaleza: { es: "Naturaleza", en: "Nature" },
-  icono: { es: "Ícono", en: "Icon" },
-  trekking: { es: "Trekking", en: "Trekking" },
-  celebracion: { es: "Celebración", en: "Celebration" },
-  gastronomia: { es: "Gastronomía", en: "Gastronomy" },
-  viaje: { es: "Viaje completo", en: "Full journey" },
-  hotel: { es: "Hotel", en: "Hotel" },
-  "4-estrellas": { es: "Categoría 4 Estrellas", en: "4-Star Category" },
-  "5-estrellas": { es: "Categoría 5 Estrellas", en: "5-Star Category" },
-  luxury: { es: "Luxury", en: "Luxury" },
-  tren: { es: "Tren", en: "Train" }
-};
-
-function getLang(){ return localStorage.getItem("aurevia_lang") || "es"; }
-function setLang(lang){
-  localStorage.setItem("aurevia_lang", lang);
-  applyLang();
+/* Cambiar de idioma = ir a la misma página en el otro idioma: el selector son enlaces
+   normales (con hreflang); aquí solo se conserva la sección (#) en la que estaba el visitante */
+function setLang(lang, link){
+  try { localStorage.setItem("aurevia_lang", lang); } catch (e) {}
+  if (link && location.hash) link.setAttribute("href", link.getAttribute("href").split("#")[0] + location.hash);
 }
 function t(key){
   const lang = getLang();
   return (UI_STRINGS[lang] && UI_STRINGS[lang][key]) || UI_STRINGS.es[key] || key;
 }
-/** Devuelve el campo bilingüe correcto de un objeto de data.js: pick({es:'', en:''}) */
+/** Devuelve el campo traducido de un objeto de data.js: pick({es:'', en:'', fr:''}) */
 function pick(field){
   if (field == null) return "";
   const lang = getLang();
@@ -220,6 +31,10 @@ function pick(field){
 }
 function categoryLabel(slug){
   return CATEGORY_LABELS[slug] ? pick(CATEGORY_LABELS[slug]) : (slug || "");
+}
+/* "3,399 m s.n.m." -> unidad en el idioma activo */
+function altitud(txt){
+  return String(txt || "").replace("m s.n.m.", t("altitud_unidad"));
 }
 
 /* Alt descriptivo por imagen (js/img-seo.js), en el idioma activo */
@@ -229,7 +44,6 @@ function imgAlt(file, fallback){
 }
 function applyLang(){
   const lang = getLang();
-  document.documentElement.lang = lang;
   document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
   document.querySelectorAll("[data-i18n-aria]").forEach(el => { el.setAttribute("aria-label", t(el.dataset.i18nAria)); });
   document.querySelectorAll("[data-i18n-alt]").forEach(el => { el.setAttribute("alt", t(el.dataset.i18nAlt)); });
@@ -237,11 +51,9 @@ function applyLang(){
     const f = (el.getAttribute("src") || "").split("/").pop();
     el.setAttribute("alt", imgAlt(f, el.getAttribute("alt")));
   });
-  document.querySelectorAll(".lang-toggle button").forEach(btn => {
-    btn.classList.toggle("is-active", btn.dataset.lang === lang);
+  document.querySelectorAll(".lang-toggle [data-lang]").forEach(el => {
+    el.classList.toggle("is-active", el.dataset.lang === lang);
   });
-  // Vuelve a pintar cualquier contenido dinámico ya renderizado (tarjetas, filtros, etc.)
-  document.dispatchEvent(new CustomEvent("aurevia:lang-changed"));
 }
 
 /* ---------- 2. Header: menú móvil, estado activo y sombra al hacer scroll ---------- */
@@ -272,8 +84,8 @@ function initHeader(){
     const f = (el.getAttribute("src") || "").split("/").pop();
     el.setAttribute("alt", imgAlt(f, el.getAttribute("alt")));
   });
-  document.querySelectorAll(".lang-toggle button").forEach(btn => {
-    btn.addEventListener("click", () => setLang(btn.dataset.lang));
+  document.querySelectorAll(".lang-toggle [data-lang]").forEach(el => {
+    el.addEventListener("click", () => setLang(el.dataset.lang, el));
   });
   if (toggle) toggle.innerHTML = ICONS.menu;
 
@@ -288,12 +100,12 @@ function initHeader(){
 /* ---------- 3. Tarjetas de destinos / experiencias ---------- */
 function cardTemplate(item, kind){
   const facts = kind === "destino"
-    ? `<span>${ICONS.clock}${pick(item.duracion)}</span><span>${ICONS.mountain}${item.altitud}</span>`
+    ? `<span>${ICONS.clock}${pick(item.duracion)}</span><span>${ICONS.mountain}${altitud(item.altitud)}</span>`
     : `<span>${ICONS.clock}${pick(item.duracion)}</span><span>${ICONS.users}${pick(item.grupo)}</span>`;
   return `
   <article class="card" data-id="${item.id}" data-kind="${kind}">
     <div class="card-media">
-      <img src="img/${item.imagen}" alt="${imgAlt(item.imagen, pick(item.nombre))}" width="1000" height="1250" loading="lazy" decoding="async">
+      <img src="${asset(item.imagen)}" alt="${imgAlt(item.imagen, pick(item.nombre))}" width="1000" height="1250" loading="lazy" decoding="async">
       <span class="card-tag">${categoryLabel(item.categoria)}</span>
       ${item.requisito ? `<span class="card-req">${ICONS.bed}${pick(item.requisito.etiqueta)}</span>` : ""}
     </div>
@@ -378,7 +190,7 @@ function renderAllies(){
   const track = document.getElementById("allies-track");
   track.innerHTML = AUREVIA_DATA.aliados.map(a => `
     <div class="ally">
-      <div class="ally-media"><img src="img/${a.imagen}" alt="${imgAlt(a.imagen, a.nombre)}" width="600" height="600" loading="lazy" decoding="async"></div>
+      <div class="ally-media"><img src="${asset(a.imagen)}" alt="${imgAlt(a.imagen, a.nombre)}" width="600" height="600" loading="lazy" decoding="async"></div>
       <span>${a.nombre}<br><small>${a.nivel ? categoryLabel(a.nivel) : pick(a.tipo)}</small></span>
     </div>`).join("");
 
@@ -402,7 +214,7 @@ function allyCardTemplate(a){
   return `
   <article class="ally-card" data-id="${a.id}">
     <div class="card-media">
-      <img src="img/${a.imagen}" alt="${imgAlt(a.imagen, a.nombre)}" width="600" height="600" loading="lazy" decoding="async">
+      <img src="${asset(a.imagen)}" alt="${imgAlt(a.imagen, a.nombre)}" width="600" height="600" loading="lazy" decoding="async">
       <span class="card-tag">${a.clase ? pick(a.clase) : categoryLabel(a.nivel || a.categoria)}</span>
     </div>
     <div class="card-body">
@@ -498,7 +310,7 @@ function galleryTemplate(item){
     const pie = m && m.caption ? pick(m.caption) : "";
     return `
     <figure class="mg-slide" style="--ar:${(w / h).toFixed(4)};--i:${i}">
-      <img src="img/${file}" alt="${imgAlt(file, pick(item.nombre))}" width="${w}" height="${h}" decoding="async">
+      <img src="${asset(file)}" alt="${imgAlt(file, pick(item.nombre))}" width="${w}" height="${h}" decoding="async">
       <figcaption><strong>${titulo}</strong>${pie ? `<span>${pie}</span>` : ""}</figcaption>
     </figure>`;
   }).join("");
@@ -530,7 +342,7 @@ function fillModal(keepScroll){
   if (!item || !overlay) return;
   const q = sel => overlay.querySelector(sel);
   const facts = kind === "destino"
-    ? `<li>${ICONS.clock}${pick(item.duracion)}</li><li>${ICONS.mountain}${t("altitud_label")}: ${item.altitud}</li>`
+    ? `<li>${ICONS.clock}${pick(item.duracion)}</li><li>${ICONS.mountain}${t("altitud_label")}: ${altitud(item.altitud)}</li>`
     : `<li>${ICONS.clock}${pick(item.duracion)}</li><li>${ICONS.users}${pick(item.grupo)}</li>`;
 
   q(".modal-head .card-tag").textContent = categoryLabel(item.categoria);
@@ -834,7 +646,7 @@ function initContactForm(){
   async function guardarEnBaseDeDatos(data, itemText){
     const esDestino = data.get("tipo-viaje") === "destino";
     const fila = {
-      idioma: getLang() === "en" ? "en" : "es",
+      idioma: getLang(),
       nombre: txt(data.get("nombre"), 80), apellido: txt(data.get("apellido"), 80),
       pais: txt(data.get("pais"), 80), pasaporte: txt(data.get("pasaporte"), 40),
       telefono: txt(data.get("telefono"), 40), correo: txt(data.get("correo"), 160),

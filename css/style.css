@@ -139,10 +139,12 @@ p{ margin:0 0 1rem; max-width:62ch; }
 .lang-toggle{
   display:flex; border:1px solid var(--c-line); font-size:.72rem; letter-spacing:.05em;
 }
-.lang-toggle button{
+.lang-toggle a, .lang-toggle button{
   background:none; border:0; padding:.35rem .6rem; color:var(--c-black); opacity:.5;
+  text-decoration:none; line-height:1.2;
 }
-.lang-toggle button.is-active{ opacity:1; background:var(--c-black); color:var(--c-white); }
+.lang-toggle a:hover{ opacity:.85; }
+.lang-toggle a.is-active, .lang-toggle button.is-active{ opacity:1; background:var(--c-black); color:var(--c-white); }
 
 .btn{
   display:inline-flex; align-items:center; gap:.5rem;
